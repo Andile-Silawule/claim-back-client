@@ -1,0 +1,124 @@
+
+<div class="min-h-screen bg-white flex items-center justify-center px-6 py-12">
+
+  <div class="w-full max-w-md">
+
+    <!-- Logo -->
+    <a routerLink="/" class="text-2xl font-semibold tracking-tight text-neutral-950">
+      ClaimBack<span class="text-[#315D49]">.</span>
+    </a>
+
+    <!-- Heading -->
+    <div class="mt-10">
+      <h2 class="text-3xl font-semibold tracking-tight text-neutral-950">
+        Create your account
+      </h2>
+
+      <p class="mt-2 text-sm text-neutral-600">
+        Start organising your purchases, warranties and claims.
+      </p>
+    </div>
+
+    <!-- Registration form -->
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="mt-8 space-y-5">
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          First name
+        </label>
+        <input
+          type="text"
+          name="firstName"
+          [(ngModel)]="firstName"
+          required
+          placeholder="First name"
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Last name
+        </label>
+        <input
+          type="text"
+          name="lastName"
+          [(ngModel)]="lastName"
+          required
+          placeholder="Last name"
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Email address
+        </label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="you@example.com"
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Password
+        </label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="8"
+          placeholder="Create a password"
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Confirm password
+        </label>
+        <input
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          placeholder="Confirm your password"
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      @if (errorMessage) {
+        <p class="text-sm text-red-600">{{ errorMessage }}</p>
+      }
+
+      @if (successMessage) {
+        <p class="text-sm text-[#315D49]">{{ successMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid || isLoading"
+        class="w-full bg-[#315D49] px-4 py-3 text-sm font-medium text-white hover:bg-[#264A39] disabled:opacity-50 transition-colors"
+      >
+        {{ isLoading ? 'Creating account...' : 'Create account' }}
+      </button>
+
+    </form>
+
+    <p class="mt-8 text-sm text-neutral-600 text-center">
+      Already have an account?
+      <a routerLink="/login" class="font-medium text-[#315D49] hover:underline">
+        Sign in
+      </a>
+    </p>
+
+  </div>
+
+</div>

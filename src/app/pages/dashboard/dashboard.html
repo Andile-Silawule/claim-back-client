@@ -1,0 +1,104 @@
+
+<div class="min-h-screen bg-white text-[#171717]">
+
+  <header class="h-20 border-b border-gray-200 flex items-center justify-between px-8">
+    <a routerLink="/" class="text-2xl font-bold tracking-tight">
+      ClaimBack<span class="text-[#315D49]">.</span>
+    </a>
+
+    <div class="flex items-center gap-5">
+      <span class="text-sm text-gray-700">My Account</span>
+
+      <button
+        (click)="logout()"
+        class="text-sm font-medium text-[#315D49]">
+        Sign out
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-8 py-12">
+
+    <div class="mb-10">
+      <p class="text-sm font-medium text-[#315D49] mb-2">
+        YOUR PERSONAL PROTECTION HUB
+      </p>
+
+      <h1 class="text-3xl font-semibold tracking-tight">
+        Welcome to ClaimBack.
+      </h1>
+
+      <p class="text-gray-600 mt-2">
+        Keep track of your purchases, warranties and claims.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+
+      <div class="border border-gray-200 rounded-lg p-5">
+        <p class="text-sm text-gray-600">Total purchases</p>
+        <p class="text-3xl font-semibold mt-3">—</p>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-5">
+        <p class="text-sm text-gray-600">Active warranties</p>
+        <p class="text-3xl font-semibold mt-3">—</p>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-5">
+        <p class="text-sm text-gray-600">Total claims</p>
+        <p class="text-3xl font-semibold mt-3">—</p>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-5">
+        <p class="text-sm text-gray-600">Approved claims</p>
+        <p class="text-3xl font-semibold mt-3">—</p>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-5">
+        <p class="text-sm text-gray-600">Pending claims</p>
+        <p class="text-3xl font-semibold mt-3">—</p>
+      </div>
+
+    </div>
+
+    <div class="mb-10">
+      <h2 class="text-xl font-semibold mb-5">Get started</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <div class="border border-gray-200 rounded-lg p-6">
+          <h3 class="font-semibold text-lg">My purchases</h3>
+          <p class="text-sm text-gray-600 mt-2">
+            Register products and keep your receipts organised.
+          </p>
+          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+            View purchases →
+          </button>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-6">
+          <h3 class="font-semibold text-lg">My claims</h3>
+          <p class="text-sm text-gray-600 mt-2">
+            Track warranty, refund, return and repair claims.
+          </p>
+          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+            View claims →
+          </button>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-6">
+          <h3 class="font-semibold text-lg">Notifications</h3>
+          <p class="text-sm text-gray-600 mt-2">
+            Stay informed about important updates.
+          </p>
+          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+            View notifications →
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>

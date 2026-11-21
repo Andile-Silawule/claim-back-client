@@ -1,0 +1,76 @@
+
+<div class="min-h-screen bg-white flex items-center justify-center px-6">
+
+  <div class="w-full max-w-md">
+
+    <h1 class="text-2xl font-semibold tracking-tight text-neutral-950">
+      ClaimBack<span class="text-[#315D49]">.</span>
+    </h1>
+
+    <div class="mt-12">
+      <h2 class="text-3xl font-semibold tracking-tight text-neutral-950">
+        Welcome back
+      </h2>
+
+      <p class="mt-2 text-sm text-neutral-600">
+        Sign in to manage your purchases and claims.
+      </p>
+    </div>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="mt-8 space-y-6">
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Email address
+        </label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="you@example.com"
+          required
+          email
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-neutral-900 mb-2">
+          Password
+        </label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+          class="w-full border border-neutral-300 px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#315D49]"
+        />
+      </div>
+
+      @if (errorMessage) {
+        <p class="text-sm text-red-600">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || isLoading"
+        class="w-full bg-[#315D49] px-4 py-3 text-sm font-medium text-white hover:bg-[#264A39] disabled:opacity-50 transition-colors"
+      >
+        {{ isLoading ? 'Signing in...' : 'Sign in' }}
+      </button>
+
+    </form>
+
+    <p class="mt-8 text-sm text-neutral-600 text-center">
+      Don't have an account?
+      <a href="#" class="font-medium text-[#315D49] hover:underline">
+        Create an account
+      </a>
+    </p>
+
+  </div>
+
+</div>
