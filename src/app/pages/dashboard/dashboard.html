@@ -33,31 +33,45 @@
       </p>
     </div>
 
+    @if (errorMessage) {
+      <p class="text-sm text-red-600 mb-6">{{ errorMessage }}</p>
+    }
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
 
       <div class="border border-gray-200 rounded-lg p-5">
         <p class="text-sm text-gray-600">Total purchases</p>
-        <p class="text-3xl font-semibold mt-3">—</p>
+        <p class="text-3xl font-semibold mt-3">
+          {{ stats.totalPurchases }}
+        </p>
       </div>
 
       <div class="border border-gray-200 rounded-lg p-5">
         <p class="text-sm text-gray-600">Active warranties</p>
-        <p class="text-3xl font-semibold mt-3">—</p>
+        <p class="text-3xl font-semibold mt-3">
+          {{ stats.activeWarranties }}
+        </p>
       </div>
 
       <div class="border border-gray-200 rounded-lg p-5">
         <p class="text-sm text-gray-600">Total claims</p>
-        <p class="text-3xl font-semibold mt-3">—</p>
+        <p class="text-3xl font-semibold mt-3">
+          {{ stats.totalClaims }}
+        </p>
       </div>
 
       <div class="border border-gray-200 rounded-lg p-5">
         <p class="text-sm text-gray-600">Approved claims</p>
-        <p class="text-3xl font-semibold mt-3">—</p>
+        <p class="text-3xl font-semibold mt-3">
+          {{ stats.approvedClaims }}
+        </p>
       </div>
 
       <div class="border border-gray-200 rounded-lg p-5">
         <p class="text-sm text-gray-600">Pending claims</p>
-        <p class="text-3xl font-semibold mt-3">—</p>
+        <p class="text-3xl font-semibold mt-3">
+          {{ stats.pendingClaims }}
+        </p>
       </div>
 
     </div>
@@ -72,9 +86,10 @@
           <p class="text-sm text-gray-600 mt-2">
             Register products and keep your receipts organised.
           </p>
-          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+          <a routerLink="/purchases"
+             class="inline-block mt-6 text-sm font-semibold text-[#315D49]">
             View purchases →
-          </button>
+          </a>
         </div>
 
         <div class="border border-gray-200 rounded-lg p-6">
@@ -82,9 +97,10 @@
           <p class="text-sm text-gray-600 mt-2">
             Track warranty, refund, return and repair claims.
           </p>
-          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+          <a routerLink="/claims"
+             class="inline-block mt-6 text-sm font-semibold text-[#315D49]">
             View claims →
-          </button>
+          </a>
         </div>
 
         <div class="border border-gray-200 rounded-lg p-6">
@@ -92,9 +108,10 @@
           <p class="text-sm text-gray-600 mt-2">
             Stay informed about important updates.
           </p>
-          <button class="mt-6 text-sm font-semibold text-[#315D49]">
+          <a routerLink="/notifications"
+             class="inline-block mt-6 text-sm font-semibold text-[#315D49]">
             View notifications →
-          </button>
+          </a>
         </div>
 
       </div>

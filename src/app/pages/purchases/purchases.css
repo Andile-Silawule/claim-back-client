@@ -1,0 +1,278 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8faf9;
+  color: #171c19;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.back-link {
+  color: #286044;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.page-header h1 {
+  font-size: 30px;
+  margin: 12px 0 6px;
+}
+
+.page-header p,
+.purchase-details p,
+.documents-header p {
+  color: #68736c;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #24583e;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #19432e;
+}
+
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: white;
+  color: #26352c;
+  border-color: #dce3de;
+}
+
+.danger-btn {
+  background: white;
+  color: #a12f2f;
+  border-color: #ead1d1;
+}
+
+.form-panel,
+.purchase-section {
+  background: white;
+  border: 1px solid #e3e9e5;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.form-panel h2 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label,
+.upload-area label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce3de;
+  border-radius: 5px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: white;
+}
+
+.form-group input:focus,
+.search-input:focus {
+  outline: 2px solid #b9d5c4;
+  border-color: #286044;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px;
+  color: #69746d;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  color: #24583e;
+  border-bottom-color: #24583e;
+  font-weight: 600;
+}
+
+.search-input {
+  max-width: 280px;
+}
+
+.purchase-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid #edf0ed;
+}
+
+.purchase-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.purchase-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.status {
+  font-size: 12px;
+  color: #24583e;
+  background: #edf5ef;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.purchase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #68736c;
+  font-size: 13px;
+}
+
+.purchase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: #68736c;
+}
+
+.empty-state h3 {
+  color: #26352c;
+}
+
+.documents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid #edf0ed;
+  margin-bottom: 20px;
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #edf0ed;
+  gap: 12px;
+}
+
+.success-message,
+.error-message {
+  padding: 12px 16px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.success-message {
+  background: #edf5ef;
+  color: #24583e;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #a12f2f;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 24px 16px;
+  }
+
+  .page-header,
+  .toolbar,
+  .purchase-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input {
+    max-width: none;
+  }
+
+  .purchase-actions {
+    width: 100%;
+  }
+}

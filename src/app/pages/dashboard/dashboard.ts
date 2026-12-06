@@ -1,8 +1,21 @@
+import {
+  Component,
+  inject,
+  OnInit,
+  ChangeDetectorRef
+} from '@angular/core';
 
-import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { DashboardService } from '../../services/dashboard.service';
+
+interface DashboardStats {
+  totalPurchases: number;
+  activeWarranties: number;
+  totalClaims: number;
+  approvedClaims: number;
+  pendingClaims: number;
+}
 
 @Component({
   selector: 'app-dashboard',
@@ -14,19 +27,35 @@ export class Dashboard implements OnInit {
   private authService = inject(AuthService);
   private dashboardService = inject(DashboardService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
-  stats: any = null;
+  stats: DashboardStats = {
+    totalPurchases: 0,
+    activeWarranties: 0,
+    totalClaims: 0,
+    approvedClaims: 0,
+    pendingClaims: 0
+  };
+
   errorMessage = '';
 
   ngOnInit(): void {
+    this.loadDashboard();
+  }
+
+  loadDashboard(): void {
+    this.errorMessage = '';
+
     this.dashboardService.getStats().subscribe({
-      next: (response) => {
+      next: (response: DashboardStats) => {
         this.stats = response;
-        console.log('Dashboard statistics:', response);
+        this.cdr.markForCheck();
       },
       error: (error) => {
         console.error('Dashboard error:', error);
-        this.errorMessage = 'Could not load dashboard statistics.';
+        this.errorMessage =
+          'Could not load your dashboard information.';
+        this.cdr.markForCheck();
       }
     });
   }

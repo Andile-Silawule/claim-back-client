@@ -1,4 +1,3 @@
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,9 +7,7 @@ import { AuthResponse } from './auth-response';
   providedIn: 'root'
 })
 export class AuthService {
-
   private http = inject(HttpClient);
-
   private apiUrl = 'http://localhost:5293/api/Auth';
 
   login(credentials: {
@@ -29,8 +26,8 @@ export class AuthService {
     email: string;
     password: string;
     confirmPassword: string;
-  }): Observable<any> {
-    return this.http.post(
+  }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
       `${this.apiUrl}/register`,
       user
     );
@@ -48,4 +45,38 @@ export class AuthService {
     localStorage.removeItem('claimback_token');
   }
 
+
+
+hasValidToken(): boolean {
+  const token = this.getToken();
+
+  if (!token) {
+    return false;
+  }
+
+  try {
+    const payload = token.split('.')[1];
+
+    const base64 = payload
+      .replace(/-/g, '+')
+      .replace(/_/g, '/');
+
+    const decodedPayload = atob(base64);
+
+    const tokenData = JSON.parse(decodedPayload);
+
+    if (!tokenData.exp) {
+      return false;
+    }
+
+    const expiryTime = tokenData.exp * 1000;
+
+    return Date.now() < expiryTime;
+
+  } catch {
+    return false;
+  }
 }
+
+}
+

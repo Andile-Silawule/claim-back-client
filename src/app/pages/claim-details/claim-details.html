@@ -1,0 +1,63 @@
+
+<section class="border border-gray-200 rounded-lg p-6 mb-6">
+
+  <h2 class="text-lg font-semibold mb-2">
+    Update claim status
+  </h2>
+
+  <p class="text-sm text-gray-500 mb-5">
+    Record the latest progress of this claim.
+  </p>
+
+  @if (successMessage) {
+    <p class="text-sm text-green-700 mb-4">
+      {{ successMessage }}
+    </p>
+  }
+
+  @if (statusError) {
+    <p class="text-sm text-red-600 mb-4">
+      {{ statusError }}
+    </p>
+  }
+
+  <form
+    (ngSubmit)="updateStatus()"
+    class="flex flex-col sm:flex-row sm:items-end gap-3">
+
+    <div class="w-full sm:w-64">
+
+      <label
+        for="claimStatus"
+        class="block text-xs font-medium text-gray-600 mb-2">
+        New status
+      </label>
+
+      <select
+        id="claimStatus"
+        name="selectedStatus"
+        [(ngModel)]="selectedStatus"
+        class="w-full h-11 border border-gray-300 rounded-md px-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#315D49] focus:border-[#315D49]">
+
+        @for (status of statuses; track status) {
+          <option [value]="status">
+            {{ status === 'UnderReview' ? 'Under Review' : status }}
+          </option>
+        }
+
+      </select>
+
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="isUpdatingStatus || !claim || selectedStatus === claim.status"
+      class="h-11 px-5 bg-[#315D49] text-white rounded-md text-sm font-medium hover:bg-[#254837] disabled:opacity-40 disabled:cursor-not-allowed">
+
+      {{ isUpdatingStatus ? 'Updating...' : 'Save status' }}
+
+    </button>
+
+  </form>
+
+</section>

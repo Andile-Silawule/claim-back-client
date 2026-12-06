@@ -1,0 +1,283 @@
+<div class="page">
+
+  <header class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">← Dashboard</a>
+      <h1>My Purchases</h1>
+      <p>Manage your purchases, warranties and proof of purchase.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add purchase
+    </button>
+  </header>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Add / Edit form -->
+  <section class="form-panel" *ngIf="showForm">
+    <h2>{{ isEditing ? 'Edit purchase' : 'Add a purchase' }}</h2>
+
+    <form (ngSubmit)="savePurchase()" #purchaseForm="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Product name</label>
+          <input
+            type="text"
+            name="productName"
+            [(ngModel)]="form.productName"
+            required
+            placeholder="e.g. Samsung Galaxy S25">
+        </div>
+
+        <div class="form-group">
+          <label>Retailer</label>
+          <input
+            type="text"
+            name="retailer"
+            [(ngModel)]="form.retailer"
+            required
+            placeholder="e.g. Takealot">
+        </div>
+
+        <div class="form-group">
+          <label>Purchase date</label>
+          <input
+            type="date"
+            name="purchaseDate"
+            [(ngModel)]="form.purchaseDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Purchase price (R)</label>
+          <input
+            type="number"
+            name="purchasePrice"
+            [(ngModel)]="form.purchasePrice"
+            required
+            min="0.01"
+            step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label>Warranty duration (months)</label>
+          <input
+            type="number"
+            name="warrantyDurationMonths"
+            [(ngModel)]="form.warrantyDurationMonths"
+            required
+            min="0">
+        </div>
+
+        <div class="form-group">
+          <label>Return deadline (optional)</label>
+          <input
+            type="date"
+            name="returnDeadline"
+            [(ngModel)]="form.returnDeadline">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="primary-btn"
+          [disabled]="purchaseForm.invalid || isSaving">
+          {{ isSaving ? 'Saving...' : (isEditing ? 'Save changes' : 'Add purchase') }}
+        </button>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="cancelForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Purchase list -->
+  <section class="purchase-section">
+
+    <div class="toolbar">
+
+      <div class="tabs">
+        <button
+          [class.active]="activeTab === 'active'"
+          (click)="setTab('active')">
+          Active purchases
+        </button>
+
+        <button
+          [class.active]="activeTab === 'archived'"
+          (click)="setTab('archived')">
+          Archived
+        </button>
+      </div>
+
+      <input
+        class="search-input"
+        type="search"
+        placeholder="Search purchases..."
+        [(ngModel)]="searchTerm"
+        name="searchTerm">
+
+    </div>
+
+    <p *ngIf="isLoading">Loading purchases...</p>
+
+    <div
+      class="empty-state"
+      *ngIf="!isLoading && displayedPurchases.length === 0">
+
+      <h3>No purchases found</h3>
+      <p>
+        {{ searchTerm
+          ? 'Try another search term.'
+          : 'Your purchases will appear here when you add them.' }}
+      </p>
+
+    </div>
+
+    <div class="purchase-list" *ngIf="!isLoading">
+
+      <article
+        class="purchase-item"
+        *ngFor="let purchase of displayedPurchases">
+
+        <div class="purchase-details">
+
+          <div class="purchase-heading">
+            <h3>{{ purchase.productName }}</h3>
+            <span class="status">
+              {{ activeTab === 'active' ? 'Active' : 'Archived' }}
+            </span>
+          </div>
+
+          <p>{{ purchase.retailer }}</p>
+
+          <div class="purchase-meta">
+            <span>
+              Purchased:
+              {{ purchase.purchaseDate | date:'dd MMM yyyy' }}
+            </span>
+
+            <span>
+              Price:
+              {{ purchase.purchasePrice | currency:'ZAR':'symbol':'1.2-2' }}
+            </span>
+
+            <span>
+              Warranty ends:
+              {{ purchase.warrantyEndDate | date:'dd MMM yyyy' }}
+            </span>
+          </div>
+
+          <p *ngIf="purchase.returnDeadline">
+            Return deadline:
+            {{ purchase.returnDeadline | date:'dd MMM yyyy' }}
+          </p>
+
+        </div>
+
+        <div class="purchase-actions">
+
+          <button
+            class="secondary-btn"
+            (click)="viewDocuments(purchase)">
+            Receipts
+          </button>
+
+          <ng-container *ngIf="activeTab === 'active'">
+
+            <button
+              class="secondary-btn"
+              (click)="openEditForm(purchase)">
+              Edit
+            </button>
+
+            <button
+              class="danger-btn"
+              (click)="archivePurchase(purchase)">
+              Archive
+            </button>
+
+          </ng-container>
+
+          <button
+            *ngIf="activeTab === 'archived'"
+            class="secondary-btn"
+            (click)="restorePurchase(purchase)">
+            Restore
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Receipt management -->
+  <section class="form-panel documents-panel" *ngIf="selectedPurchase">
+
+    <div class="documents-header">
+      <div>
+        <h2>Purchase documents</h2>
+        <p>{{ selectedPurchase.productName }}</p>
+      </div>
+
+      <button class="secondary-btn" (click)="closeDocuments()">
+        Close
+      </button>
+    </div>
+
+    <div class="upload-area">
+      <label>Upload receipt or supporting evidence</label>
+
+      <input
+        type="file"
+        accept=".pdf,.jpg,.jpeg,.png"
+        (change)="onFileSelected($event)">
+
+      <button
+        class="primary-btn"
+        (click)="uploadDocument()"
+        [disabled]="!selectedFile">
+        Upload document
+      </button>
+    </div>
+
+    <h3>Uploaded documents</h3>
+
+    <p *ngIf="documents.length === 0">
+      No documents uploaded yet.
+    </p>
+
+    <div class="document-item" *ngFor="let doc of documents">
+
+      <span>{{ doc.fileName }}</span>
+
+      <button
+        class="secondary-btn"
+        (click)="downloadDocument(doc)">
+        Download
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

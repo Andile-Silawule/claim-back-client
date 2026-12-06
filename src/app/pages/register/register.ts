@@ -11,7 +11,6 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './register.css'
 })
 export class Register {
-
   private authService = inject(AuthService);
   private router = inject(Router);
 
@@ -26,7 +25,6 @@ export class Register {
   isLoading = false;
 
   onRegister(): void {
-
     this.errorMessage = '';
     this.successMessage = '';
 
@@ -44,20 +42,19 @@ export class Register {
       password: this.password,
       confirmPassword: this.confirmPassword
     }).subscribe({
-
       next: (response) => {
         this.authService.saveToken(response.token);
+        this.successMessage = 'Registration successful.';
         this.isLoading = false;
 
         this.router.navigate(['/dashboard']);
       },
-
       error: (error) => {
         this.isLoading = false;
         this.errorMessage =
-          error.error?.message || 'Registration failed. Please try again.';
+          error.error?.message ||
+          'Registration failed. Please try again.';
       }
-
     });
   }
 }
