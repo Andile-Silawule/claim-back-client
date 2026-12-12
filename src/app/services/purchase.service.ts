@@ -14,7 +14,7 @@ import {
 })
 export class PurchaseService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5293/api/Purchases';
+  private apiUrl = 'https://claimback-api-abhehsgqh7d6ate5.southafricanorth-01.azurewebsites.net/api/Purchases';
 
   getPurchases(): Observable<Purchase[]> {
     return this.http.get<Purchase[]>(this.apiUrl);

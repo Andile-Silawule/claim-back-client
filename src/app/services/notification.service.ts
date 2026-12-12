@@ -11,7 +11,7 @@ import { Notification } from './notification';
 export class NotificationService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5293/api/Notifications';
+  private apiUrl = 'https://claimback-api-abhehsgqh7d6ate5.southafricanorth-01.azurewebsites.net/api/Notifications';
 
   getNotifications(): Observable<Notification[]> {
     return this.http.get<Notification[]>(this.apiUrl);

@@ -16,7 +16,7 @@ import {
 export class ClaimService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5293/api/Claims';
+  private apiUrl = 'https://claimback-api-abhehsgqh7d6ate5.southafricanorth-01.azurewebsites.net/api/Claims';
 
   getClaims(): Observable<Claim[]> {
     return this.http.get<Claim[]>(this.apiUrl);

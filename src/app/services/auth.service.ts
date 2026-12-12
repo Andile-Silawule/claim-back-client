@@ -8,7 +8,7 @@ import { AuthResponse } from './auth-response';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5293/api/Auth';
+  private apiUrl = 'https://claimback-api-abhehsgqh7d6ate5.southafricanorth-01.azurewebsites.net/api/Auth';
 
   login(credentials: {
     email: string;
